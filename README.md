@@ -3,7 +3,7 @@
 Tide times, heights and seaside conditions for Old Leigh, Leigh-on-Sea, as a web app
 you can add to your Home Screen.
 
-**Live site:** https://peppa-cmd.github.io/tide/ (once GitHub Pages is switched on, see below)
+**Live site:** https://peppa-cmd.github.io/TIDE/ (once GitHub Pages is switched on, see below)
 
 ## What it does
 
