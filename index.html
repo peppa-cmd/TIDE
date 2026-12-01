@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIDE · Old Leigh</title>
+<meta name="description" content="Tide times, heights and seaside conditions for Old Leigh, Leigh-on-Sea.">
+<meta name="theme-color" content="#f3e6cc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIDE">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="brandwrap">
+    <img src="icons/apple-touch-icon.png" alt="" width="46" height="46">
+    <div><h1 class="brand">TIDE</h1><div class="eyebrow">Old Leigh · Leigh-on-Sea</div></div>
+  </div>
+  <button class="ghost" id="refreshBtn" aria-label="Refresh tide and weather">Refresh</button>
+</header>
+
+<div id="install" class="install hidden" role="note">
+  <p id="installText">Keep TIDE on your Home Screen.</p>
+  <button id="installBtn" class="hidden">Install</button>
+  <button id="installClose" aria-label="Dismiss">✕</button>
+</div>
+
+<section class="card hero" aria-label="Tide at the selected time">
+  <svg class="scene" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop id="skyA" offset="0" stop-color="#9fd3e0"/>
+        <stop id="skyB" offset="1" stop-color="#f4ead8"/>
+      </linearGradient>
+      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7cc2c2"/>
+        <stop offset=".5" stop-color="#3f8f98"/>
+        <stop offset="1" stop-color="#25646f"/>
+      </linearGradient>
+      <linearGradient id="mudGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a89273"/>
+        <stop offset="1" stop-color="#7a6649"/>
+      </linearGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff4d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="190" fill="url(#skyGrad)"/>
+    <g id="stars" class="fade" fill="#fff" opacity="0">
+      <circle cx="40" cy="18" r=".9"/><circle cx="92" cy="34" r=".7"/><circle cx="150" cy="12" r="1"/><circle cx="210" cy="28" r=".7"/>
+      <circle cx="262" cy="10" r=".9"/><circle cx="318" cy="30" r=".8"/><circle cx="372" cy="16" r="1"/><circle cx="120" cy="52" r=".6"/><circle cx="345" cy="58" r=".6"/>
+    </g>
+    <g id="sun" class="move">
+      <circle r="30" fill="url(#sunGlow)"/><circle r="10" fill="#fff2cc"/>
+    </g>
+    <g id="moonG" class="move" opacity="0"><circle r="7" fill="#f4f1e4"/></g>
+    <g fill="none" stroke="#56504b" stroke-width="1.3" stroke-linecap="round" opacity=".7">
+      <path d="M248 40 q4 -4 8 0 q4 -4 8 0"/><path d="M276 52 q3 -3 6 0 q3 -3 6 0"/>
+    </g>
+    <!-- Kent shore across the estuary -->
+    <path d="M150 104 Q220 97 290 101 T400 99 V112 H150Z" fill="#9db1b2" opacity=".8"/>
+    <!-- Leigh hill & St Clement's -->
+    <path d="M0 62 Q30 55 62 63 Q100 74 128 92 Q146 104 160 116 H0Z" fill="#7c9a83"/>
+    <g fill="#566b60">
+      <rect x="30" y="38" width="11" height="26"/>
+      <path d="M29 38 h2 v-3 h2 v3 h2 v-3 h2 v3 h2 v-3 h2 v3 h1 v2 h-13Z"/>
+      <path d="M41 50 h22 v14 h-22Z"/><path d="M40 51 l12 -7 l12 7Z"/>
+      <rect x="74" y="66" width="10" height="9"/><path d="M73 67 l6 -5 l6 5Z"/>
+      <rect x="92" y="74" width="12" height="9"/><path d="M91 75 l7 -5 l7 5Z"/>
+      <rect x="112" y="85" width="10" height="9"/><path d="M111 86 l6 -5 l6 5Z"/>
+    </g>
+    <!-- railway embankment -->
+    <path d="M0 108 H170 V112 H0Z" fill="#6e7f73"/>
+    <!-- cockle sheds on the quay -->
+    <g>
+      <path d="M0 128 V112 H6 l9 -8 l9 8 V128Z" fill="#2f3135"/>
+      <path d="M24 128 V110 l11 -9 l11 9 V128Z" fill="#f2ece0"/>
+      <path d="M46 128 V113 h4 l8 -7 l8 7 V128Z" fill="#33363a"/>
+      <path d="M66 128 V111 l10 -8 l10 8 V128Z" fill="#3c4246"/>
+      <path d="M86 128 V114 l9 -7 l9 7 V128Z" fill="#e9e1d1"/>
+      <path d="M104 128 V112 l11 -9 l11 9 V128Z" fill="#2c2f33"/>
+      <path d="M126 128 V115 l8 -6 l8 6 V128Z" fill="#45494c"/>
+      <g fill="#c8b48a" opacity=".85"><rect x="31" y="118" width="7" height="10"/><rect x="110" y="117" width="8" height="11"/><rect x="72" y="117" width="6" height="11"/></g>
+      <g stroke="#ffffff22" stroke-width=".6"><path d="M0 116H24M0 120H24M0 124H24M46 117H66M46 121H66M46 125H66M104 116H126M104 120H126M104 124H126"/></g>
+    </g>
+    <!-- quay wall -->
+    <path d="M0 127 H150 L162 136 H0Z" fill="#8a7a61"/>
+    <!-- mudflats & creek -->
+    <path d="M0 135 Q120 133 200 138 T400 136 V190 H0Z" fill="url(#mudGrad)"/>
+    <path d="M150 190 Q190 168 250 166 Q320 164 400 156 V164 Q330 172 262 174 Q205 178 178 190Z" fill="#4f7c7d"/>
+    <g fill="#6c5a40" opacity=".5"><ellipse cx="70" cy="150" rx="18" ry="1.5"/><ellipse cx="120" cy="165" rx="24" ry="1.6"/><ellipse cx="320" cy="146" rx="20" ry="1.4"/><ellipse cx="40" cy="176" rx="22" ry="1.5"/></g>
+    <!-- the tide -->
+    <g id="water" class="move" transform="translate(0 176)">
+      <rect x="0" y="0" width="400" height="200" fill="url(#waterGrad)" opacity=".9"/>
+      <path class="wave" d="M0 0 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v4 h-480z" fill="#a9dcd6" opacity=".7"/>
+    </g>
+    <!-- boats -->
+    <g id="boat1" class="move" transform="translate(236 166)">
+      <g class="hull">
+        <path d="M-22 -3 H22 L17 5 Q0 7 -18 5Z" fill="#2c2a2e"/>
+        <path d="M-20 -2 H20" stroke="#d9b36c" stroke-width="1"/>
+        <path d="M-2 -3 V-44" stroke="#2c2a2e" stroke-width="1.6"/>
+        <path d="M-1 -41 L15 -35 L17 -5 H-1Z" fill="#b2452a"/>
+        <path d="M-3 -36 V-5 H-19Z" fill="#cf7446"/>
+      </g>
+    </g>
+    <g id="boat2" class="move" transform="translate(330 150)">
+      <g class="hull">
+        <path d="M-12 -2 H12 L9 4 Q0 5 -9 4Z" fill="#f4efe4" stroke="#56606a" stroke-width=".6"/>
+        <path d="M-10 0 H10" stroke="#3f7fa0" stroke-width="1.4"/>
+        <path d="M0 -2 V-22" stroke="#4a4d52" stroke-width="1"/>
+      </g>
+    </g>
+  </svg>
+  <div class="hero-body">
+    <div class="row"><span id="mode" class="badge">NOW</span><span id="clock" class="clock">—</span></div>
+    <h2 id="state" class="state">Finding the tide…</h2>
+    <div class="row"><span id="height" class="height">— m</span><span id="phase" class="pill">Loading</span></div>
+    <p id="meaning" class="small">Height above Chart Datum at Southend, the reference port for Leigh.</p>
+    <div class="metrics">
+      <div class="metric"><div class="label">Next low</div><strong id="nextLow">—</strong><span id="lowDate">&nbsp;</span></div>
+      <div class="metric"><div class="label">Next high</div><strong id="nextHigh">—</strong><span id="highDate">&nbsp;</span></div>
+    </div>
+    <div id="liveStrip" class="live-strip hidden"></div>
+  </div>
+</section>
+<p id="status" class="status" role="status" aria-live="polite">Checking the tide…</p>
+
+<section class="card" aria-label="Plan your day">
+  <div class="card-head"><h2>Plan your day</h2><button id="nowBtn">Now</button></div>
+  <div id="days" class="days" role="tablist" aria-label="Choose a day"></div>
+  <div class="row scrubrow"><span id="selClock">—</span><button id="playBtn" aria-pressed="false">▶ Play the day</button></div>
+  <input id="scrub" type="range" min="0" max="1439" step="1" value="720" aria-label="Time of day">
+  <svg id="chart" viewBox="0 0 600 180" role="img" aria-label="Estimated tide height through the selected day"></svg>
+  <div class="legend">
+    <span><i style="background:#2f7f8c"></i>Tide height</span>
+    <span><i style="background:#cfe7e1"></i>Afloat window</span>
+    <span><i style="background:#2b3550;opacity:.18"></i>Night</span>
+    <span>Drag the chart to explore</span>
+  </div>
+</section>
+
+<section class="card" aria-label="Conditions">
+  <div class="card-head"><h2>On the front</h2><span id="condTime" class="small"></span></div>
+  <div class="cond">
+    <div class="tile"><div class="label">Weather</div><strong id="wxMain">—</strong><span id="wxSub">&nbsp;</span></div>
+    <div class="tile"><div class="label">Wind</div><strong id="windMain">—</strong><span id="windSub">&nbsp;</span></div>
+    <div class="tile"><div class="label">The sea</div><strong id="seaMain">—</strong><span id="seaSub">&nbsp;</span></div>
+    <div class="tile"><div class="label">Sun</div><strong id="sunMain">—</strong><span id="sunSub">&nbsp;</span></div>
+    <div class="tile"><div class="label"><svg id="moonIcon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"></svg>Moon</div><strong id="moonMain">—</strong><span id="moonSub">&nbsp;</span></div>
+    <div class="tile"><div class="label">Tidal range</div><strong id="rangeMain">—</strong><span id="rangeSub">&nbsp;</span></div>
+  </div>
+  <p id="condNote" class="small">Weather and sea: Open-Meteo forecast.</p>
+</section>
+
+<section class="card" aria-label="Afloat windows">
+  <div class="card-head"><h2>Water at Old Leigh</h2></div>
+  <p class="small">Pick the height you need: for a paddle off the beach, a swim, or a boat to float in the creek. TIDE shows when the tide is above it on the chosen day.</p>
+  <div class="presets" id="presets">
+    <button data-h="2.5">Creek wet · 2.5 m</button>
+    <button data-h="3.5">Paddle · 3.5 m</button>
+    <button data-h="4.5">Swim off the beach · 4.5 m</button>
+  </div>
+  <div class="stepper">
+    <button id="paddleDown" aria-label="Lower the height">−</button>
+    <output id="paddleVal" aria-live="polite">3.5 m</output>
+    <button id="paddleUp" aria-label="Raise the height">+</button>
+  </div>
+  <div id="windows"></div>
+  <p class="small">The presets are rough guides, not local surveys. The creek and the mudflats dry quickly and the mud is soft. Always check for yourself.</p>
+</section>
+
+<section class="card boards" aria-label="Highs and lows">
+  <div class="card-head"><h2>Highs &amp; lows</h2></div>
+  <p id="eventDay" class="small">&nbsp;</p>
+  <div id="events">Loading tide times…</div>
+</section>
+
+<section class="card" aria-label="The week ahead">
+  <div class="card-head"><h2>The week ahead</h2></div>
+  <div id="week"></div>
+</section>
+
+<section id="mapCard" class="card mapcard" aria-label="Estuary map">
+  <div class="card-head"><h2>The estuary</h2>
+    <div class="mapbuttons"><button id="centreBtn">Centre</button><button id="expandMap" aria-expanded="false">Full view</button></div></div>
+  <div id="map"><div class="mapfallback">The map opens when you scroll here.</div></div>
+  <div id="mapReadout" class="mapreadout">Waiting for the tide…</div>
+  <div class="gradient"><i id="legendPin"></i></div>
+  <div class="legend-labels"><span>0 m</span><span>2 m</span><span>4 m</span><span>6 m</span></div>
+  <p class="mapnote">The colour shows the estimated height above Chart Datum at the Southend reference, applied across the whole shaded area. It is not water depth, a surveyed waterline or a flood map.</p>
+  <p id="mapError" class="mapnote"></p>
+</section>
+
+<section class="card" aria-label="Your seaside plans">
+  <div class="card-head"><h2>Your seaside plans</h2></div>
+  <p id="planHint" class="small">Choose a time above, then save it.</p>
+  <div class="plan-form">
+    <input id="planNote" maxlength="80" placeholder="Note, e.g. cockles at the sheds" aria-label="Note for this plan">
+    <button class="sail" id="saveBtn">Save</button>
+  </div>
+  <div class="btnrow"><button id="shareBtn">Share this time</button></div>
+  <div id="plans" class="small" style="margin-top:8px">No saved plans yet.</div>
+</section>
+
+<details class="card">
+  <summary>About the tide &amp; this app</summary>
+  <p>Southend-on-Sea is the reference port for Leigh. Official ADMIRALTY predictions give the times and heights of each high and low water. Between them, TIDE estimates a smooth curve. Heights are in metres above Chart Datum, which is roughly the lowest tide you'd normally see.</p>
+  <p id="sourceNote">If official predictions can't be fetched, TIDE uses a rough tide model from Open-Meteo instead and tells you it has. Times can then be off by tens of minutes and heights by half a metre or more.</p>
+  <p>Real tides change with wind and air pressure. A strong north-easterly or a storm surge can push water much higher, and offshore winds can hold it back. TIDE is for planning a nice day out. It is not for navigation or safety decisions. For warnings, check the Environment Agency and HM Coastguard.</p>
+  <p><b>Add to your Home Screen:</b> on iPhone, open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open the Chrome menu and tap <b>Install app</b>. Plans are saved only on your device.</p>
+  <div class="links">
+    <a href="https://easytide.admiralty.co.uk/" rel="noopener">ADMIRALTY EasyTide</a>
+    <a href="https://check-for-flooding.service.gov.uk/" rel="noopener">Flood warnings</a>
+    <a href="https://open-meteo.com/" rel="noopener">Weather: Open-Meteo</a>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener">Map: OpenStreetMap</a>
+  </div>
+</details>
+
+<p id="copyright" class="copyright hidden">Contains ADMIRALTY® tidal data:
+© Crown Copyright and database right.</p>
+<footer><div class="rope"></div>Made for Lottie · TIDE 2.0<br>A little more sea time.</footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
